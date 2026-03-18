@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheza Sajid — Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f1923; --deep: #162032; --mid: #2e4057; --accent: #c8963e;
+    --gold-lt: #e8b96a; --muted: #7a8fa6; --rule: #d4b483;
+    --paper: #faf8f4; --sidebar: #162032; --sidebar-w: 230px;
+  }
+  @page { size: A4; margin: 0; }
+  body { font-family: 'DM Sans', sans-serif; background: #e8e4dc; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 30px 20px 60px; }
+  .page { width: 794px; min-height: 1123px; background: var(--paper); display: grid; grid-template-columns: var(--sidebar-w) 1fr; box-shadow: 0 20px 80px rgba(0,0,0,0.25), 0 4px 16px rgba(0,0,0,0.1); animation: fadeUp .5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .sidebar { background: var(--sidebar); padding: 36px 22px; display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden; }
+  .sidebar::before { content:''; position:absolute; top:-60px; right:-60px; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle,rgba(200,150,62,.18),transparent 70%); pointer-events:none; }
+  .sidebar::after { content:''; position:absolute; bottom:40px; left:-40px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle,rgba(200,150,62,.10),transparent 70%); pointer-events:none; }
+  .sidebar-name { border-bottom: 1px solid rgba(200,150,62,.35); padding-bottom: 18px; }
+  .sidebar-name .first { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#fff; letter-spacing:.5px; line-height:1.1; }
+  .sidebar-name .last { font-family:'Playfair Display',serif; font-size:22px; font-weight:400; color:var(--gold-lt); letter-spacing:2px; text-transform:uppercase; }
+  .sidebar-name .role { margin-top:8px; font-size:9.5px; font-weight:500; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); }
+  .s-section { display:flex; flex-direction:column; gap:7px; }
+  .s-label { font-size:8px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--accent); border-left:2px solid var(--accent); padding-left:8px; margin-bottom:2px; }
+  .s-item { font-size:10.5px; color:#c5d3e0; line-height:1.5; font-weight:300; padding-left:2px; }
+  .s-item a { color:#c5d3e0; text-decoration:none; }
+  .s-item a:hover { color:var(--gold-lt); }
+  .s-item strong { color:#fff; font-weight:500; display:block; font-size:10px; }
+  .tag-cloud { display:flex; flex-wrap:wrap; gap:5px; }
+  .tag { font-size:9px; padding:3px 7px; border-radius:2px; border:1px solid rgba(200,150,62,.3); color:#a8bfcf; font-family:'DM Mono',monospace; font-weight:400; letter-spacing:.3px; }
+  .cert-cat { font-size:8.5px; font-weight:600; color:var(--gold-lt); letter-spacing:1px; text-transform:uppercase; margin-top:6px; margin-bottom:2px; }
+  .cert-item { font-size:9.5px; color:#c5d3e0; line-height:1.4; padding-left:10px; position:relative; font-weight:300; margin-bottom:1px; }
+  .cert-item::before { content:'▸'; position:absolute; left:0; color:var(--accent); font-size:8px; top:2px; }
+  .main { padding: 36px 30px 30px 28px; display:flex; flex-direction:column; gap:0; }
+  .main-header { margin-bottom:16px; padding-bottom:13px; border-bottom:2px solid var(--ink); display:flex; justify-content:space-between; align-items:flex-end; }
+  .main-header .tagline { font-family:'Playfair Display',serif; font-size:11px; font-style:italic; color:var(--muted); letter-spacing:.3px; }
+  .main-header .contact-strip { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+  .main-header .contact-strip span { font-size:9.5px; color:var(--muted); font-family:'DM Mono',monospace; }
+  .main-header .contact-strip span a { color:var(--mid); text-decoration:none; }
+  .summary { font-size:10.5px; line-height:1.7; color:#3a4f62; margin-bottom:16px; font-weight:300; border-left:3px solid var(--accent); padding-left:12px; background:linear-gradient(90deg,rgba(200,150,62,.04),transparent); }
+  .section { margin-bottom:14px; }
+  .sec-title { font-family:'Playfair Display',serif; font-size:12px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:var(--ink); display:flex; align-items:center; gap:10px; margin-bottom:9px; }
+  .sec-title::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,var(--rule),transparent); }
+  .entry { margin-bottom:9px; }
+  .entry-head { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:1px; }
+  .entry-title { font-size:11px; font-weight:600; color:var(--ink); letter-spacing:.2px; }
+  .entry-date { font-size:9px; color:var(--muted); font-family:'DM Mono',monospace; background:rgba(200,150,62,.08); padding:1px 6px; border-radius:2px; white-space:nowrap; }
+  .entry-sub { font-size:10px; color:var(--accent); font-weight:500; margin-bottom:3px; }
+  ul.bullets { list-style:none; padding:0; margin:0; }
+  ul.bullets li { font-size:9.8px; color:#3a4f62; line-height:1.55; padding-left:12px; position:relative; margin-bottom:2px; font-weight:300; }
+  ul.bullets li::before { content:'–'; position:absolute; left:0; color:var(--accent); font-weight:600; }
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
+  .ach-grid { display:flex; flex-direction:column; gap:5px; }
+  .ach-item { font-size:10px; color:#3a4f62; font-weight:300; line-height:1.5; display:flex; gap:7px; align-items:flex-start; }
+  .ach-item .ico { font-size:11px; flex-shrink:0; margin-top:1px; }
+  .ach-item strong { color:var(--ink); font-weight:600; }
+  .skills-grid { display:grid; grid-template-columns:auto 1fr; gap:5px 12px; align-items:baseline; }
+  .sk-cat { font-size:9px; font-weight:600; color:var(--accent); text-transform:uppercase; letter-spacing:1.5px; white-space:nowrap; }
+  .sk-val { font-size:10px; color:#3a4f62; font-weight:300; }
+  .lead-list { display:flex; flex-direction:column; gap:4px; }
+  .lead-item { font-size:9.8px; color:#3a4f62; font-weight:300; line-height:1.5; padding-left:12px; position:relative; }
+  .lead-item::before { content:'▸'; position:absolute; left:0; color:var(--accent); font-size:8px; top:2px; }
+  @media print { body { background:white; padding:0; } .page { box-shadow:none; width:210mm; min-height:297mm; } * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-name">
+      <div class="first">Sheza</div>
+      <div class="last">Sajid</div>
+      <div class="role">IT Engineer · AI Enthusiast</div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Contact</div>
+      <div class="s-item">📧 <a href="mailto:shezasajid25@gmail.com">shezasajid25@gmail.com</a></div>
+      <div class="s-item">📍 Hyderabad, India</div>
+      <div class="s-item">🔗 <a href="https://www.linkedin.com/in/sheza-sajid/">linkedin/sheza-sajid</a></div>
+      <div class="s-item">🌐 <a href="https://shezasajid25-hub.github.io">shezasajid25-hub.github.io</a></div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Education</div>
+      <div class="s-item"><strong>B.E. Information Technology</strong>Stanley College of Engg. &amp; Tech. for Women<br>CGPA 8.3 · 2023–2027</div>
+      <div class="s-item"><strong>Class XII</strong>St. Ann's Junior College · 93%</div>
+      <div class="s-item"><strong>Class X</strong>St. Ann's High School · 10/10 GPA</div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Languages Spoken</div>
+      <div class="s-item">English &nbsp;·&nbsp; Urdu &nbsp;·&nbsp; Telugu &nbsp;·&nbsp; Hindi</div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Tools &amp; Stack</div>
+      <div class="tag-cloud">
+        <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">React</span>
+        <span class="tag">Node.js</span><span class="tag">Firebase</span><span class="tag">scikit-learn</span>
+        <span class="tag">pandas</span><span class="tag">REST APIs</span><span class="tag">SQL</span>
+        <span class="tag">ChatGPT API</span><span class="tag">Midjourney</span><span class="tag">Android Studio</span>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Certifications</div>
+      <div class="cert-cat">☁️ Cloud &amp; AI</div>
+      <div class="cert-item">Oracle Cloud Infrastructure 2025 AI Foundations Associate</div>
+      <div class="cert-item">Introduction to Generative AI Studio – Google Cloud</div>
+      <div class="cert-item">AWS Solution Architecture – Forage</div>
+      <div class="cert-item">Bring AI to Work Workshop – Google Workspace</div>
+      <div class="cert-cat">💻 Development &amp; Data</div>
+      <div class="cert-item">Full Android Dev Masterclass – Udemy</div>
+      <div class="cert-item">Machine Learning – Udemy</div>
+      <div class="cert-item">Python Complete Course for Beginners – Udemy</div>
+      <div class="cert-item">JavaScript: 10 Projects in 10 Days – Udemy</div>
+      <div class="cert-item">Learn ChatGPT, Midjourney AI &amp; Passive Income – Udemy</div>
+      <div class="cert-item">Advanced Project Management Strategies – Udemy</div>
+      <div class="cert-item">DBMS: Fundamentals &amp; Advanced Concepts – Scaler</div>
+      <div class="cert-item">Data Structures in C – Great Learning</div>
+      <div class="cert-item">PPS with C – Talentio by Merit Curve</div>
+      <div class="cert-cat">🏢 Industry / Forage</div>
+      <div class="cert-item">Tata Group Cyber Security Analyst – Forage</div>
+      <div class="cert-item">Deloitte Australia's Technology – Forage</div>
+      <div class="cert-item">Deloitte Australia's Data Analytics – Forage</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <div class="main-header">
+      <div class="tagline">ACM Hackathon Winner · Oracle Certified · 4× Intern · AI Builder</div>
+      <div class="contact-strip">
+        <span><a href="mailto:shezasajid25@gmail.com">shezasajid25@gmail.com</a></span>
+        <span><a href="https://www.linkedin.com/in/sheza-sajid/">linkedin.com/in/sheza-sajid</a></span>
+      </div>
+    </div>
+
+    <div class="summary">
+      Results-driven IT Engineering student (8.3 CGPA) and <strong>ACM Inter-College Hackathon Winner</strong> with hands-on AI/ML and cloud expertise across four professional internships. Oracle Cloud AI Foundations Certified with proven experience building intelligent systems, full-stack applications, and GenAI workflows. Demonstrated leader — facilitated a 5-day Prompt Engineering workshop for <strong>70+ students</strong> and held ISTE Treasurer role — seeking a <strong>Summer 2026 AI / Cloud / Software Engineering Internship</strong>.
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <div class="sec-title">Internship Experience</div>
+      <div class="two-col">
+        <div>
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">AI / ML Intern</div>
+              <div class="entry-date">May – Jun 2025</div>
+            </div>
+            <div class="entry-sub">Micro IT</div>
+            <ul class="bullets">
+              <li>Fine-tuned ML classification pipelines via iterative hyperparameter optimization (scikit-learn, pandas).</li>
+              <li>Engineered feature-engineering workflows that reduced training time and boosted prediction reliability.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">Full Stack Dev Intern</div>
+              <div class="entry-date">May – Jun 2025</div>
+            </div>
+            <div class="entry-sub">Cognifyz Technologies</div>
+            <ul class="bullets">
+              <li>Delivered 3 responsive web modules using JavaScript frameworks + RESTful APIs.</li>
+              <li>Practiced CI/CD deployment and Git version control on a live production environment.</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">AI Intern</div>
+              <div class="entry-date">Feb – May 2024</div>
+            </div>
+            <div class="entry-sub">Dhira Software Labs Pvt. Ltd.</div>
+            <ul class="bullets">
+              <li>Applied prompt engineering + Python scripting to streamline data processing tasks by ~30%.</li>
+              <li>Produced AI evaluation reports that directly shaped product roadmap decisions.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">Cyber Security Intern</div>
+              <div class="entry-date">May 30 – Jun 30, 2025</div>
+            </div>
+            <div class="entry-sub">CodeTech IT Solutions</div>
+            <ul class="bullets">
+              <li>Conducted vulnerability assessments and web-app penetration testing using ethical hacking methodologies.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="section">
+      <div class="sec-title">Achievements</div>
+      <div class="ach-grid">
+        <div class="ach-item"><span class="ico">🏆</span><span><strong>ACM Inter-College Winter Hackathon — 3rd Prize</strong> — competed against teams across colleges on an AI/ML challenge.</span></div>
+        <div class="ach-item"><span class="ico">🌟</span><span><strong>WE Hub Flint Program — Cohort 3 Alumna</strong> — selected for a prestigious women-in-tech entrepreneurship &amp; tech accelerator.</span></div>
+        <div class="ach-item"><span class="ico">🚀</span><span><strong>DEFEAST 2025</strong> (Google) — attended hands-on AI agent building workshop at Google-conducted technology fest.</span></div>
+        <div class="ach-item"><span class="ico">🛸</span><span><strong>ISRO National Space Day Quiz</strong> — MyGov participant demonstrating interdisciplinary technical curiosity.</span></div>
+      </div>
+    </div>
+
+    <!-- LEADERSHIP -->
+    <div class="section">
+      <div class="sec-title">Leadership &amp; Community</div>
+      <div class="lead-list">
+        <div class="lead-item"><strong>ISTE Student Chapter — Treasurer</strong> (Aug 2024 – Present): managing chapter budget, liaising with faculty &amp; sponsors, and coordinating 10+ technical and cultural events.</div>
+        <div class="lead-item"><strong>AI Prompt Engineering Workshop Organizer</strong>: Designed full curriculum and led a 5-day hands-on workshop for <strong>70+ students</strong>, covering chain-of-thought prompting, LLM interaction, and real-world GenAI applications.</div>
+        <div class="lead-item"><strong>HERQUEST Events Organizer</strong> — Women's Day 2026 under ISTE; <strong>Luminaire 2025 Coordinator</strong>; Organizing Committee, ERROR EPIC @ STANFEST (Sept 2024).</div>
+        <div class="lead-item"><strong>IT Dept. Induction Program 2025</strong> — Led orientation for 100+ incoming students on academic resources, coding clubs, and industry certifications.</div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="section" style="margin-bottom:0">
+      <div class="sec-title">Technical Skills</div>
+      <div class="skills-grid">
+        <div class="sk-cat">Code</div>
+        <div class="sk-val">Python, JavaScript, C (Data Structures), HTML/CSS, Java/Kotlin</div>
+        <div class="sk-cat">Cloud &amp; AI</div>
+        <div class="sk-val">AWS, Oracle Cloud (OCI), Google Cloud GenAI Studio, Prompt Engineering, ChatGPT API, Midjourney</div>
+        <div class="sk-cat">ML / Data</div>
+        <div class="sk-val">scikit-learn, pandas, numpy, SQL, DBMS</div>
+        <div class="sk-cat">Tools</div>
+        <div class="sk-val">Git, Firebase, Android Studio, VS Code, React, REST APIs, CI/CD</div>
+        <div class="sk-cat">Soft Skills</div>
+        <div class="sk-val">Technical Communication &amp; Documentation · Curriculum Design &amp; Instruction · Budget &a
